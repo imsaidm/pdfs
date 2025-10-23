@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>BTC Market Analytics Dashboard Roadmap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+        :root {
+            color-scheme: light dark;
+            --bg-light: #f1f4ff;
+            --bg-dark: #060c1d;
+            --surface-light: #ffffff;
+            --surface-muted: #ecefff;
+            --surface-dark: #0f182d;
+            --surface-dark-muted: #18243f;
+            --text-primary: #0d1330;
+            --text-secondary: #4b5775;
+            --text-on-dark: #e5ebff;
+            --accent: #4b5dff;
+            --accent-secondary: #60a5fa;
+            --accent-soft: rgba(75, 93, 255, 0.14);
+            --border-light: rgba(75, 93, 255, 0.16);
+            --border-dark: rgba(229, 236, 255, 0.14);
+            --shadow: 0 22px 46px rgba(66, 99, 235, 0.16);
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, rgba(96, 165, 250, 0.35), transparent 45%),
+                radial-gradient(circle at 70% 15%, rgba(75, 93, 255, 0.25), transparent 55%),
+                var(--bg-light);
+            color: var(--text-primary);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background:
+                    radial-gradient(circle at top left, rgba(75, 93, 255, 0.35), transparent 55%),
+                    radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.28), transparent 60%),
+                    var(--bg-dark);
+                color: var(--text-on-dark);
+            }
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 32px 64px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4055f3, #5cc0ff);
+            border-radius: 28px;
+            padding: 46px 52px;
+            box-shadow: var(--shadow);
+            margin-bottom: 46px;
+            color: #ffffff;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.1rem;
+            letter-spacing: 0.03em;
+        }
+
+        header p {
+            margin: 16px 0 0;
+            font-size: 1.05rem;
+            max-width: 720px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        section {
+            margin-bottom: 44px;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            margin: 0 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .section-title {
+                color: var(--text-on-dark);
+            }
+        }
+
+        .section-title span {
+            display: inline-flex;
+            width: 12px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface-light);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 50px rgba(79, 93, 255, 0.18);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .card {
+                background: var(--surface-dark);
+                border: 1px solid var(--border-dark);
+            }
+        }
+
+        .card h3 {
+            margin: 0 0 14px;
+            font-size: 1.08rem;
+            color: var(--accent);
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--text-secondary);
+        }
+
+        ul.default {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        .timeline-table,
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            background: var(--surface-light);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-table,
+            .data-table {
+                background: var(--surface-dark);
+                border: 1px solid var(--border-dark);
+            }
+        }
+
+        .timeline-table th,
+        .timeline-table td,
+        .data-table th,
+        .data-table td {
+            padding: 18px 20px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .timeline-table thead,
+        .data-table thead {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: #ffffff;
+        }
+
+        .timeline-table tbody tr:nth-child(odd),
+        .data-table tbody tr:nth-child(odd) {
+            background: var(--surface-muted);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .timeline-table tbody tr:nth-child(odd),
+            .data-table tbody tr:nth-child(odd) {
+                background: var(--surface-dark-muted);
+            }
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background: var(--surface-light);
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .team-card {
+                background: var(--surface-dark);
+                border: 1px solid var(--border-dark);
+            }
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .team-role {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .muted {
+            color: var(--text-secondary);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .muted {
+                color: rgba(217, 222, 255, 0.8);
+            }
+        }
+
+        .phase-card {
+            margin-bottom: 28px;
+            padding: 26px 28px;
+            border-radius: 20px;
+            background: var(--surface-light);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .phase-card {
+                background: var(--surface-dark);
+                border: 1px solid var(--border-dark);
+            }
+        }
+
+        .phase-card h3 {
+            margin: 12px 0 12px;
+        }
+
+        .phase-card ul {
+            margin: 16px 0 0;
+            padding-left: 22px;
+            color: var(--text-secondary);
+        }
+
+        .deliverable-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .deliverable-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 20px;
+            background: var(--surface-light);
+            border-radius: 18px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .deliverable-item {
+                background: var(--surface-dark);
+                border: 1px solid var(--border-dark);
+            }
+        }
+
+        .deliverable-item span {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        pre {
+            background: #11193a;
+            color: #e4e9ff;
+            padding: 22px 24px;
+            border-radius: 16px;
+            overflow-x: auto;
+            border: 1px solid rgba(96, 120, 255, 0.2);
+            box-shadow: var(--shadow);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            pre {
+                background: #0c142d;
+                border: 1px solid var(--border-dark);
+                color: var(--text-on-dark);
+            }
+        }
+
+        code {
+            background: rgba(65, 84, 241, 0.14);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+            header {
+                box-shadow: none;
+                background: none;
+                border: 1px solid #cccccc;
+                color: #000000;
+            }
+            header p {
+                color: #333333;
+            }
+            .card,
+            .team-card,
+            .phase-card,
+            .deliverable-item,
+            .timeline-table,
+            .data-table {
+                box-shadow: none;
+            }
+            pre {
+                background: #1f2937;
+                color: #f9fafb;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 32px 18px 48px;
+            }
+            header {
+                padding: 34px 30px;
+            }
+            header h1 {
+                font-size: 1.7rem;
+            }
+            .timeline-table,
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>BTC Market Analytics Dashboard Roadmap</h1>
+            <p>Peta jalan akhir Desember 2025 untuk menghadirkan dashboard analitik Bitcoin real-time, sinyal trading otomatis, dan modul AI prediktif yang siap dipresentasikan ke stakeholder non-teknis.</p>
+        </header>
+
+        <main>
+            <section id="executive-summary">
+                <h2 class="section-title"><span></span>Executive Summary</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Data Terintegrasi</h3>
+                        <ul>
+                            <li>Derivatives, spot, on-chain, options, ETF, makro, dan sentimen digabung dalam satu dashboard.</li>
+                            <li>Update real-time untuk keputusan cepat terhadap peluang dan risiko.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Outcome Utama</h3>
+                        <ul>
+                            <li>Master Signal Buy/Sell/Hold lengkap dengan TP, SL, leverage, dan risk control.</li>
+                            <li>Notifikasi otomatis via Telegram dan antarmuka dashboard yang ramah eksekutif.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Fokus Roadmap</h3>
+                        <ul>
+                            <li>Bangun pondasi data yang andal dan aman.</li>
+                            <li>Hardening performa sebelum rilis sinyal.</li>
+                            <li>Implementasi modul AI untuk akurasi lebih tinggi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+                        <section id="feature-output">
+                <h2 class="section-title"><span></span>Feature Output &amp; Signal Catalogue</h2>
+
+                <div class="phase-card">
+                    <h3>Fitur 1 - Derivatives Core</h3>
+                    <p class="muted">Menjembatani data leverage pasar menjadi insight siap pakai untuk tim trading.</p>
+                    <ul class="default">
+                        <li><strong>Dashboard View</strong>: funding rate heatmap (Binance & Bybit), open interest trend (total vs exchange), long/short ratio timeline, liquidation stream dan bubble map.</li>
+                        <li><strong>Pipeline Output</strong>: <code>funding_snapshot_{exchange}.json</code> (Binance & Bybit via API CryptoQuant; 8 jam + 1 jam), <code>oi_snapshot.parquet</code> (Binance & Bybit via API CryptoQuant; rolling 5 menit), <code>liq_stream_kafka</code> (real-time).</li>
+                        <li><strong>Delivered Signals</strong>: Funding Stress Alert (BUY saat funding &lt; -0.0025 dan OI naik 3%), Leverage Divergence (SELL saat OI naik 5% namun harga turun &gt;1%), Liquidation Spike (momentum reversal saat likuidasi short &gt; p90).</li>
+                        <li><strong>Downstream Impact</strong>: mengisi Derivatives Sentiment (22%) di Master Signal Score dan menyediakan widget briefing harian.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <h3>Fitur 2 - Spot Microstructure</h3>
+                    <p class="muted">Memetakan kekuatan demand dan supply aktual untuk keputusan entry/exit intraday.</p>
+                    <ul class="default">
+                        <li><strong>Dashboard View</strong>: CVD multi-timeframe, orderbook depth ladder + imbalance gauge, panel volume-price velocity (1m, 5m, 15m).</li>
+                        <li><strong>Pipeline Output</strong>: <code>trades_bucket_{pair}_1m.parquet</code> (volume, VWAP, side ratio), <code>orderbook_depth_{pair}.json</code> (snapshot 1-5 menit, 25 level), <code>spot_vs_derivatives_volume.csv</code> (15 menit).</li>
+                        <li><strong>Delivered Signals</strong>: Orderbook Imbalance Alert (BUY saat bid wall &gt; ask wall 2x + harga di bawah VWAP), CVD Momentum (SELL saat CVD turun 3 candle walau harga naik), Volume Divergence (HOLD saat harga naik tanpa volume).</li>
+                        <li><strong>Downstream Impact</strong>: memperkuat Spot Demand Strength (18%) pada Master Signal Score dan menyediakan insight likuiditas.</li>
+                    </ul>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Fitur 3 - On-Chain Insight (Preview)</h3>
+                        <ul class="default">
+                            <li>Snapshot harian MVRV, Netflow, Whale cohorts.</li>
+                            <li>Sinyal <em>Accumulation Watch</em> dan <em>Distribution Risk</em> untuk horizon menengah.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Fitur 4 - Options &amp; ETF Layer (Preview)</h3>
+                        <ul class="default">
+                            <li>Surface IV, skew, OI by strike/expiry, ETF flow dashboard.</li>
+                            <li>Sinyal <em>Dealer Gamma Flip</em> dan <em>ETF Flow Surge</em> sebagai konfirmasi tren.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="business-value">
+                <h2 class="section-title"><span></span>Nilai Bisnis yang Dicapai</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Kecepatan Keputusan</h3>
+                        <p class="muted">Insight real-time memampukan tim bereaksi dalam hitungan menit terhadap perubahan pasar.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Transparansi Sinyal</h3>
+                        <p class="muted">Sinyal otomatis disertai data pendukung sehingga mudah dikomunikasikan lintas fungsi.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Automasi Operasional</h3>
+                        <p class="muted">Notifikasi terpusat dan scoring mengurangi pekerjaan manual serta menekan human error.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roadmap">
+                <h2 class="section-title"><span></span>Roadmap Singkat (Okt - Des 2025)</h2>
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Periode</th>
+                            <th>Fokus Utama</th>
+                            <th>Dampak ke Bisnis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Phase 1 - Data Foundation</td>
+                            <td>19-30 Okt</td>
+                            <td>Integrasi data, dashboard dasar, API dan database siap produksi.</td>
+                            <td>Semua sumber data utama terkumpul bersih dan siap dipakai tim.</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 2 - Quality Hardening</td>
+                            <td>1-7 Nov</td>
+                            <td>Pengujian, optimasi performa, keamanan, monitoring.</td>
+                            <td>Sistem stabil, aman, dan siap menerima beban pengguna tinggi.</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 3 - Trading Signals</td>
+                            <td>8-30 Nov</td>
+                            <td>Engine sinyal, bot Telegram, risk toolkit, backtesting.</td>
+                            <td>Sinyal Buy/Sell siap dikirim dengan kontrol risiko yang jelas.</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 4 - AI Enablement</td>
+                            <td>1-31 Des</td>
+                            <td>Model AI lanjutan, sentiment mining, auto-optimization.</td>
+                            <td>Sinyal makin adaptif, insight lebih dalam, siap skalasi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="team">
+                <h2 class="section-title"><span></span>Struktur Tim dan Kepemilikan</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-name">Said</div>
+                        <div class="team-role muted">Backend &amp; Data Engineering Lead</div>
+                        <ul class="default">
+                            <li>Integrasi API dan pipeline data.</li>
+                            <li>PostgreSQL, WebSocket, keamanan, deployment.</li>
+                        </ul>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-name">Wisnu</div>
+                        <div class="team-role muted">AI &amp; Signal Engineering Lead</div>
+                        <ul class="default">
+                            <li>Engine sinyal dan backtesting.</li>
+                            <li>Model AI (LSTM, Transformer, RL) dan inferensi real-time.</li>
+                        </ul>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-name">Aziz</div>
+                        <div class="team-role muted">Frontend &amp; Experience Lead</div>
+                        <ul class="default">
+                            <li>Dashboard UI/UX dan integrasi TradingView.</li>
+                            <li>Visualisasi AI dan bot Telegram.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="muted" style="margin-top: 18px;">Kolaborasi harian lewat stand-up untuk progres dan risiko, dilanjut sync mingguan untuk evaluasi milestone.</p>
+            </section>
+
+            <section id="phase-details">
+                <h2 class="section-title"><span></span>Phase Details</h2>
+
+                <div class="phase-card">
+                    <div class="tag">Phase 1 - 19 s.d. 30 Okt</div>
+                    <h3>Data Foundation</h3>
+                    <p class="muted">Menghubungkan seluruh sumber data dan menyiapkan UI dashboard dasar.</p>
+                    <ul>
+                        <li>ETL multi-timeframe lengkap dengan validasi dan logging.</li>
+                        <li>Skema database <code>metrics_raw</code> dengan indeks kategori, timestamp, simbol.</li>
+                        <li>WebSocket, API, Redis caching, dan UI awal TradingView.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="tag">Phase 2 - 1 s.d. 7 Nov</div>
+                    <h3>Quality Hardening</h3>
+                    <p class="muted">Memastikan sistem tangguh, cepat, dan aman sebelum rilis sinyal internal.</p>
+                    <ul>
+                        <li>Paket testing (unit, integrasi, load) serta monitoring (New Relic, Sentry, Grafana).</li>
+                        <li>Audit keamanan, rate limiting, enkripsi, dan review kode.</li>
+                        <li>Deployment AWS/GCP dengan backup dan playbook incident.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="tag">Phase 3 - 8 s.d. 30 Nov</div>
+                    <h3>Trading Signals</h3>
+                    <p class="muted">Menyelesaikan engine sinyal, notifikasi otomatis, dan risk toolkit.</p>
+                    <ul>
+                        <li>Scoring multi-timeframe (MA, RSI, MACD, VWAP, MVRV Z-Score, regime filter).</li>
+                        <li>Bot Telegram dengan subscription management dan pembayaran (Stripe/PayPal).</li>
+                        <li>ATR-based position sizing, leverage guardrails, backtesting, laporan performa.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="tag">Phase 4 - 1 s.d. 31 Des</div>
+                    <h3>AI Enablement</h3>
+                    <p class="muted">Mengaktifkan modul AI untuk akurasi sinyal dan insight mendalam.</p>
+                    <ul>
+                        <li>Feature store 100+ fitur, training GPU (V100/A100), tracking MLflow.</li>
+                        <li>LSTM, Transformer, ARIMA, GARCH, Reinforcement Learning untuk Buy/Sell/Hold.</li>
+                        <li>Sentiment 50+ sumber, auto retraining, inferensi API &lt; 5 detik.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="deliverables">
+                <h2 class="section-title"><span></span>Deliverable Highlights untuk Manajemen</h2>
+                <div class="deliverable-list">
+                    <div class="deliverable-item">
+                        <span>Dashboard Real-Time</span>
+                        <p class="muted">Status pasar live dengan visual interaktif yang mudah dipahami.</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>Master Signal Score</span>
+                        <p class="muted">Skoring 0-100 yang langsung menunjukkan bias pasar (Bullish, Neutral, Bearish).</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>Risk &amp; Compliance Layer</span>
+                        <p class="muted">Setiap sinyal menyertakan TP, SL, leverage, dan risiko per posisi &lt;= 1 persen modal.</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>Telegram Notification</span>
+                        <p class="muted">Ringkasan sinyal dan insight langsung ke perangkat mobile manajemen.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="data-coverage">
+                <h2 class="section-title"><span></span>Data Coverage (Ringkas)</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Contoh Data</th>
+                            <th>Tujuan Bisnis</th>
+                            <th>Cadence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Derivatives</td>
+                            <td>Funding Rate, Open Interest, Long/Short Ratio, Liquidations, Basis Spread</td>
+                            <td>Mengetahui posisi leverage pasar dan potensi squeeze.</td>
+                            <td>1-5 menit, funding tiap 8 jam, stream real-time.</td>
+                        </tr>
+                        <tr>
+                            <td>Spot Microstructure</td>
+                            <td>Trades, Orderbook Depth, VWAP/TWAP, Volume Stats</td>
+                            <td>Menilai kekuatan beli/jual aktual di exchange.</td>
+                            <td>Real-time atau bucket 1-5 menit.</td>
+                        </tr>
+                        <tr>
+                            <td>On-Chain</td>
+                            <td>MVRV, Exchange Netflow, Miner Metrics, Whale Holdings, LTH vs STH</td>
+                            <td>Memantau akumulasi, distribusi, dan perilaku investor besar.</td>
+                            <td>Harian (end of day).</td>
+                        </tr>
+                        <tr>
+                            <td>Options</td>
+                            <td>IV Smile, 25D Skew, OI by Strike/Expiry, Gamma Exposure</td>
+                            <td>Membaca ekspektasi volatilitas dan bias dealer.</td>
+                            <td>5-60 menit.</td>
+                        </tr>
+                        <tr>
+                            <td>ETF &amp; Institutional</td>
+                            <td>Spot ETF Flow, Premium vs NAV, CME Futures OI &amp; COT</td>
+                            <td>Melihat arus dana institusional dan sentimen smart money.</td>
+                            <td>Harian, mingguan (COT).</td>
+                        </tr>
+                        <tr>
+                            <td>Volatility &amp; Regime</td>
+                            <td>Spot OHLC, ATR, HV, RV</td>
+                            <td>Mengukur momentum dan kondisi pasar.</td>
+                            <td>1-5 menit plus agregasi harian.</td>
+                        </tr>
+                        <tr>
+                            <td>Macro Overlay</td>
+                            <td>DXY, Yields, Fed Funds, CPI, M2, RRP, TGA</td>
+                            <td>Menilai kondisi likuiditas global dan risk appetite.</td>
+                            <td>Harian dan event-based.</td>
+                        </tr>
+                        <tr>
+                            <td>Sentiment &amp; Flow</td>
+                            <td>Fear &amp; Greed, Social Mentions, Funding Dominance, Whale Alerts</td>
+                            <td>Memahami psikologi pasar retail dan pergerakan whale.</td>
+                            <td>Harian (FNG), event real-time.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            
+            <section id="signal-playbook">
+                <h2 class="section-title"><span></span>Instruksi Singkat Eksekusi Sinyal</h2>
+                <div class="deliverable-list">
+                    <div class="deliverable-item">
+                        <span>1</span>
+                        <p class="muted">Periksa Master Signal Score dan klasifikasinya (Bullish, Neutral, Bearish).</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>2</span>
+                        <p class="muted">Simak tiga domain dengan kontribusi terbesar untuk memahami driver utama.</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>3</span>
+                        <p class="muted">Konfirmasi tidak ada anomali eksternal (berita makro besar, outage exchange).</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>4</span>
+                        <p class="muted">Eksekusi trade plan sesuai sinyal (TP, SL, leverage) dan catat di runbook.</p>
+                    </div>
+                    <div class="deliverable-item">
+                        <span>5</span>
+                        <p class="muted">Update log hasil dan bahas feedback pada daily review.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="operating-rhythm">
+                <h2 class="section-title"><span></span>Operating Rhythm</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Monitoring Harian</h3>
+                        <p class="muted">Cek pipeline, dashboard, sinyal; kirim summary ke manajemen.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Review Mingguan</h3>
+                        <p class="muted">Evaluasi sinyal, update backlog, penyesuaian prioritas.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Checkpoint Bulanan</h3>
+                        <p class="muted">Validasi KPI, refresh model, bahas insight strategis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="appendix-a">
+                <h2 class="section-title"><span></span>Appendix A - Universal Raw Metrics Schema</h2>
+                <pre><code>CREATE TABLE metrics_raw (
+    ts         TIMESTAMPTZ,
+    category   TEXT,
+    metric     TEXT,
+    symbol     TEXT,
+    exchange   TEXT,
+    value      NUMERIC,
+    meta       JSONB
+);</code></pre>
+                <p class="muted">Catatan: seluruh data disimpan dalam kondisi raw tanpa moving average, percentile, atau filtering. Transformasi lanjutan dilakukan di analytic layer.</p>
+            </section>
+
+            
+            <section id="master-signal">
+                <h2 class="section-title"><span></span>Master Signal Workflow (Bullish/Bearish)</h2>
+                <div class="phase-card">
+                    <ol class="default">
+                        <li><strong>Normalisasi Feature</strong>: setiap metrik dari delapan domain dinormalisasi ke skala -1 (bearish) sampai +1 (bullish) memakai z-score, percentile, atau aturan threshold.</li>
+                        <li><strong>Skor Domain</strong>: skor fitur dalam domain yang sama dirata-ratakan (berbobot) untuk menghasilkan Derivatives Score, Spot Score, dan seterusnya.</li>
+                        <li><strong>Pembobotan Master</strong>: domain score dikalikan bobot roadmap (Derivatives 22%, Spot 18%, On-Chain 14%, Options 12%, ETF 18%, Macro 8%, Sentiment 8%) lalu dijumlahkan.</li>
+                        <li><strong>Interpretasi</strong>: Master Signal Score &gt; +0.35 = Bullish Bias, &lt; -0.35 = Bearish Bias, lainnya = Neutral; dashboard menampilkan tiga kontributor terbesar sebagai penjelasan.</li>
+                    </ol>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Derivatives</h3>
+                        <p class="muted">Membaca leverage positioning (funding, OI, long/short). Dominasi short + OI naik =&gt; bullish contrarian.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Spot Microstructure</h3>
+                        <p class="muted">Order flow aktual (CVD, depth, volume). Demand kuat di bawah VWAP =&gt; peluang long.</p>
+                    </div>
+                    <div class="card">
+                        <h3>On-Chain</h3>
+                        <p class="muted">Aliran BTC (MVRV, netflow, whale). Net outflow + MVRV rendah = akumulasi.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Options</h3>
+                        <p class="muted">Ekspektasi vol (IV, skew, gamma). Skew positif + gamma tinggi = bias bullish.</p>
+                    </div>
+                    <div class="card">
+                        <h3>ETF &amp; Institutional</h3>
+                        <p class="muted">Arus dana besar (ETF flow, premium, COT). Inflow beruntun menopang tren naik.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Volatility &amp; Regime</h3>
+                        <p class="muted">Momentum (ATR, HV, RV). ATR naik + breakout =&gt; konfirmasi momentum.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Macro Overlay</h3>
+                        <p class="muted">Likuiditas global (DXY, yields, M2). DXY turun + M2 naik = risk-on.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Sentiment &amp; Flow</h3>
+                        <p class="muted">Psikologi pasar (FNG, social, whale alerts). Fear tinggi + whale inflow rendah = peluang entry.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="appendix-b">
+                <h2 class="section-title"><span></span>Appendix B - Interpretasi Sinyal (Cheat Sheet)</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Derivatives</h3>
+                        <ul class="default">
+                            <li>Funding naik wajar + OI naik = tren bullish sehat.</li>
+                            <li>Funding ekstrem atau likuidasi long meledak = waspada koreksi.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Spot Microstructure</h3>
+                        <ul class="default">
+                            <li>CVD naik dan bid depth tebal = demand kuat.</li>
+                            <li>Volume turun saat harga naik = distribusi.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>On-Chain</h3>
+                        <ul class="default">
+                            <li>MVRV &lt; 1.5 dan net outflow tinggi = akumulasi.</li>
+                            <li>MVRV &gt; 3 dan net inflow besar = distribusi.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Options</h3>
+                        <ul class="default">
+                            <li>IV naik moderat, skew positif, call OI di atas spot = optimisme.</li>
+                            <li>IV spike, skew negatif = proteksi downside.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>ETF &amp; Institutional</h3>
+                        <ul class="default">
+                            <li>ETF inflow + premium positif = dukungan institusi.</li>
+                            <li>Outflow + dealer short meningkat = bias koreksi.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Volatility &amp; Regime</h3>
+                        <ul class="default">
+                            <li>ATR naik, harga breakout = momentum kuat.</li>
+                            <li>ATR tinggi, volume melemah = potensi exhaustion.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Macro Overlay</h3>
+                        <ul class="default">
+                            <li>DXY turun, M2 naik = risk-on.</li>
+                            <li>DXY menguat, yields tinggi = tekanan kripto.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Sentiment &amp; Flow</h3>
+                        <ul class="default">
+                            <li>Fear tinggi + whale inflow rendah = peluang beli.</li>
+                            <li>Greed ekstrem + whale inflow ke exchange = risiko sell-off.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="appendix-c">
+                <h2 class="section-title"><span></span>Appendix C - Contoh Tabel Referensi</h2>
+
+                <h3>1. Skenario Master Signal (Example 1)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Skor Bullish</th>
+                            <th>Bobot</th>
+                            <th>Kontribusi Bullish</th>
+                            <th>Skor Bearish</th>
+                            <th>Kontribusi Bearish</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Derivatives</td>
+                            <td>+0.78</td>
+                            <td>22%</td>
+                            <td>+0.172</td>
+                            <td>-0.83</td>
+                            <td>-0.183</td>
+                        </tr>
+                        <tr>
+                            <td>Microstructure</td>
+                            <td>+0.67</td>
+                            <td>18%</td>
+                            <td>+0.121</td>
+                            <td>-0.60</td>
+                            <td>-0.108</td>
+                        </tr>
+                        <tr>
+                            <td>On-Chain</td>
+                            <td>+0.60</td>
+                            <td>14%</td>
+                            <td>+0.084</td>
+                            <td>-0.55</td>
+                            <td>-0.077</td>
+                        </tr>
+                        <tr>
+                            <td>Options</td>
+                            <td>+0.57</td>
+                            <td>12%</td>
+                            <td>+0.068</td>
+                            <td>-0.63</td>
+                            <td>-0.076</td>
+                        </tr>
+                        <tr>
+                            <td>ETF &amp; Institutional</td>
+                            <td>+0.65</td>
+                            <td>18%</td>
+                            <td>+0.117</td>
+                            <td>-0.55</td>
+                            <td>-0.099</td>
+                        </tr>
+                        <tr>
+                            <td>Macro</td>
+                            <td>+0.50</td>
+                            <td>8%</td>
+                            <td>+0.040</td>
+                            <td>-0.45</td>
+                            <td>-0.036</td>
+                        </tr>
+                        <tr>
+                            <td>Sentiment &amp; Flow</td>
+                            <td>+0.40</td>
+                            <td>8%</td>
+                            <td>+0.032</td>
+                            <td>-0.50</td>
+                            <td>-0.040</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Master Signal</strong></td>
+                            <td><strong>+0.634</strong></td>
+                            <td>100%</td>
+                            <td><strong>BUY</strong></td>
+                            <td><strong>-0.618</strong></td>
+                            <td><strong>SELL</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>2. Pembobotan Domain &amp; Keterangan (Example 2)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Bobot</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Derivatives</td>
+                            <td>22%</td>
+                            <td>Parameter paling responsif (funding, OI, L/S) untuk membaca leverage pasar.</td>
+                        </tr>
+                        <tr>
+                            <td>Spot Microstructure</td>
+                            <td>18%</td>
+                            <td>Mencerminkan kekuatan demand/supply aktual dari orderbook dan volume.</td>
+                        </tr>
+                        <tr>
+                            <td>On-Chain</td>
+                            <td>14%</td>
+                            <td>Mengukur perilaku investor jangka panjang (accumulation vs distribution).</td>
+                        </tr>
+                        <tr>
+                            <td>Options</td>
+                            <td>12%</td>
+                            <td>Menangkap ekspektasi volatilitas dan positioning dealer.</td>
+                        </tr>
+                        <tr>
+                            <td>ETF &amp; Institutional</td>
+                            <td>18%</td>
+                            <td>Menggambarkan arus dana institusional (ETF flow, CME positioning).</td>
+                        </tr>
+                        <tr>
+                            <td>Macro Overlay</td>
+                            <td>8%</td>
+                            <td>Menilai kondisi risk-on/off global melalui DXY, yields, likuiditas.</td>
+                        </tr>
+                        <tr>
+                            <td>Sentiment &amp; Flow</td>
+                            <td>8%</td>
+                            <td>Memetakan psikologi pasar retail dan pergerakan whale.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>3. Contoh Rencana TP/SL (Example 2)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Posisi</th>
+                            <th>Entry</th>
+                            <th>Leverage</th>
+                            <th>ATR</th>
+                            <th>Target Profit</th>
+                            <th>Stop Loss</th>
+                            <th>TP Price</th>
+                            <th>SL Price</th>
+                            <th>Est. Profit (USDT)</th>
+                            <th>Est. Loss (USDT)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Long Futures</td>
+                            <td>60,000</td>
+                            <td>10x</td>
+                            <td>800</td>
+                            <td>2,000</td>
+                            <td>1,200</td>
+                            <td>62,000</td>
+                            <td>58,800</td>
+                            <td>+333</td>
+                            <td>-200</td>
+                        </tr>
+                        <tr>
+                            <td>Short Futures</td>
+                            <td>60,000</td>
+                            <td>10x</td>
+                            <td>800</td>
+                            <td>2,000</td>
+                            <td>1,200</td>
+                            <td>58,000</td>
+                            <td>61,200</td>
+                            <td>+333</td>
+                            <td>-200</td>
+                        </tr>
+                        <tr>
+                            <td>Long Spot</td>
+                            <td>60,000</td>
+                            <td>-</td>
+                            <td>800</td>
+                            <td>4,800</td>
+                            <td>2,400</td>
+                            <td>64,800</td>
+                            <td>57,600</td>
+                            <td>+800</td>
+                            <td>-400</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>4. Template Pesan Sinyal Telegram</h3>
+                <pre><code>******************
+* QUANT SIGNAL UPDATE - BTCUSDT
+* 21 Okt 2025 | 09:00 UTC
+******************
+Master Signal Score: +0.47
+Bias: Bullish (Buy)
+Confidence: 78%
+Highlight:
+- Funding Rate -0.0035 -> short heavy, potensi squeeze.
+- OI +4.2% -> leverage mendukung tren naik.
+- ETF Flow +$420M (3 hari berturut) -> institusi aktif.
+- DXY menurun -> risk-on environment.
+Trade Plan (Futures 10x):
+Entry 60,000 | TP 62,000 | SL 58,800 | RRR 1:1.7
+Catatan: Momentum buyer kuat, perhatikan break 60,800.</code></pre>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
